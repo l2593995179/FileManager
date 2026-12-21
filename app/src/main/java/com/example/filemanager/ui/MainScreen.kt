@@ -294,7 +294,7 @@ fun MainScreen(vm: FileViewModel) {
                     }
                     Column(modifier = Modifier.padding(start = 14.dp)) {
                         Text("文件管理器", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
-                        Text("v2.2 · 本地文件管理 · 无广告", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
+                        Text("v2.3 · 本地文件管理 · 无广告", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
                     }
                 }
                 HorizontalDivider()
