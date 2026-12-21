@@ -61,10 +61,6 @@ class FileViewModel(app: Application) : AndroidViewModel(app) {
     var canGoForward = mutableStateOf(false)
     var pendingBrowserUrl = mutableStateOf<String?>(null)
 
-    // 保险库错误次数限制
-    var vaultFailCount = mutableStateOf(0)
-    var vaultLockUntil = mutableStateOf(0L)
-
     // apps
     var apps = mutableStateOf<List<AppEntry>>(emptyList())
     // vault
@@ -523,49 +519,18 @@ class FileViewModel(app: Application) : AndroidViewModel(app) {
         if (pin.length < 4) return false
         repo.setPin(pin)
         vaultUnlocked.value = true
-        vaultFailCount.value = 0
-        vaultLockUntil.value = 0L
         refresh()
         return true
     }
 
-    /** 校验密码；连续错误 5 次锁定 30 秒。 */
+    /** 校验密码：密码错误只提示重试，不限次数、不锁定。 */
     fun verifyVaultPin(pin: String): Boolean {
-        val now = System.currentTimeMillis()
-        if (vaultLockUntil.value > now) return false
         val ok = repo.checkPin(pin)
         if (ok) {
-            vaultFailCount.value = 0
-            vaultLockUntil.value = 0L
             vaultUnlocked.value = true
             refresh()
-        } else {
-            val fails = vaultFailCount.value + 1
-            if (fails >= 5) {
-                vaultFailCount.value = 0
-                vaultLockUntil.value = now + 30_000L
-            } else {
-                vaultFailCount.value = fails
-            }
         }
         return ok
-    }
-
-    fun vaultLockRemainingMs(): Long = (vaultLockUntil.value - System.currentTimeMillis()).coerceAtLeast(0L)
-
-    /** 忘记密码兜底：清空保险库并重置密码（文件永久删除）。 */
-    fun resetVault() {
-        if (busy.value != null) return
-        busy.value = "正在重置保险库…"
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) { try { repo.resetVault() } catch (_: Throwable) {} }
-            vaultUnlocked.value = false
-            vaultFailCount.value = 0
-            vaultLockUntil.value = 0L
-            busy.value = null
-            message.value = "保险库已清空并重置密码"
-            refresh()
-        }
     }
 
     fun restoreFromVault(name: String) {
