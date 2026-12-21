@@ -2,7 +2,7 @@
 
 > 项目：自研零广告安卓文件管理器（对标 FV 文件管理器专业版）
 > 仓库：https://github.com/l2593995179/FileManager
-> 当前版本：v2.2（versionCode 10）
+> 当前版本：v2.3（versionCode 11）
 
 ## 1. 技术栈
 
@@ -51,7 +51,7 @@ FileManager/
         │       │   ├── HomeScreen.kt            # 首页：存储卡片、分类入口、功能宫格
         │       │   ├── FileListScreen.kt        # 文件列表/宫格、右窗格、空态
         │       │   ├── ScanScreen.kt            # 扫一扫（相机权限 + 解析结果处理）
-        │       │   ├── VaultScreen.kt           # 保险库（设置密码、解锁、失败锁定、重置）
+        │       │   ├── VaultScreen.kt           # 保险库（设置密码、解锁）
         │       │   ├── PreviewScreen.kt         # 内置预览（文本/图片/音频/文档）
         │       │   ├── VideoPlayerScreen.kt     # 全屏视频播放器
         │       │   ├── BrowserScreen.kt         # 内置浏览器
@@ -65,7 +65,7 @@ FileManager/
         │       │       ├── FileTypeIcon.kt      # 按扩展名映射图标与类型文案
         │       │       ├── Theme.kt             # 浅色/深色 Material3 配色、Accent 主色
         │       │       └── Thumbnails.kt        # 图片/视频/APK/App 目录图标、内存缓存、占位块
-        │       └── viewmodel/FileViewModel.kt   # 全局状态、导航栈、粘贴冲突、忙碌锁、保险库锁定
+        │       └── viewmodel/FileViewModel.kt   # 全局状态、导航栈、粘贴冲突、忙碌锁
         └── test/java/com/example/filemanager/  # 7 个测试类，共 28 项单测
 ```
 
@@ -81,7 +81,7 @@ FileManager/
 ### 3.2 抽屉导航（QQ 式）
 - `ModalNavigationDrawer` + `DrawerState`：左缘手势滑出 + 顶栏汉堡按钮两种方式。
 - `gesturesEnabled` 在 `Screen.PREVIEW`、`Screen.BROWSER`、`Screen.SCAN` 时为 `false`，避免与视频手势、网页横滑冲突。
-- 侧栏头部为蓝色圆角文件夹图标 + “文件管理器 / v2.2 · 本地文件管理 · 无广告”；条目点击后 `vm.exitToScreen(s)` 并关闭抽屉。
+- 侧栏头部为蓝色圆角文件夹图标 + “文件管理器 / v2.3 · 本地文件管理 · 无广告”；条目点击后 `vm.exitToScreen(s)` 并关闭抽屉。
 
 ### 3.3 双窗格
 - 通过 `BoxWithConstraints` 判断 `maxWidth >= 600.dp`：宽屏左右并排（1dp 分隔线），窄屏单栏 + 顶栏“左右窗格切换”按钮。
@@ -90,7 +90,7 @@ FileManager/
 ### 3.4 文件安全
 - 删除进应用私有回收站，可还原/彻底删除/清空；彻底删除与清空均有确认弹窗。
 - 粘贴前检查目标剩余空间；同名冲突弹窗选择“覆盖”或“保留两者”（自动追加 (1)、(2)…）。
-- 保险库密码仅存哈希（`repo.setPin` / `repo.checkPin` / `repo.vaultPin`），连续 5 次错误锁定 30 秒并倒计时；忘记密码只能清空（数据永久丢失），有明确风险提示。
+- 保险库密码仅存哈希（`repo.setPin` / `repo.checkPin` / `repo.vaultPin`）；密码错误只提示“密码错误，请重试”，**不限次数、不锁定**；按产品要求不提供“忘记密码清空保险库/重置密码”入口，代码中也不保留 `resetVault` 方法。
 - 耗时操作通过 `busy` 状态防重入并显示半透明遮罩。
 
 ### 3.5 视频播放器要点（`VideoPlayerScreen.kt`）
