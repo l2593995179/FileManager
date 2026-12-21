@@ -287,12 +287,6 @@ class FileRepository(private val context: Context) {
         return ok
     }
 
-    /** 忘记密码兜底：清空保险库并清除密码（文件永久删除，不可恢复）。 */
-    fun resetVault() {
-        try { vaultDir.listFiles()?.forEach { it.deleteRecursively() } } catch (_: Throwable) {}
-        try { prefs.edit().remove("vault_pin").apply() } catch (_: Throwable) {}
-    }
-
     fun listVault(): List<FileItem> = vaultDir.listFiles()?.map { FileItem.from(it) } ?: emptyList()
 
     fun restoreVault(name: String, originalParent: File): Boolean {
