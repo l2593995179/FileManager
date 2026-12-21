@@ -50,7 +50,7 @@ fun SettingsScreen(vm: FileViewModel) {
         OutlinedButton(onClick = { vm.repo.clearRecent(); vm.showMessage("最近访问已清除") }) { Text("清除最近访问记录") }
 
         Text("关于", fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(top = 24.dp, bottom = 4.dp))
-        Text("文件管理器 v2.2（无广告）", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("文件管理器 v2.3（无广告）", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text("包名 com.example.filemanager · minSdk 26 · targetSdk 34", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text("自研实现，未包含任何第三方广告 SDK、统计 SDK 或后台联网组件。", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
     }

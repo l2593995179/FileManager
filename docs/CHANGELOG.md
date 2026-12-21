@@ -3,6 +3,18 @@
 本项目采用语义化版本号：`主版本.次版本`（versionName），每次发布同步递增 `versionCode`（整数，从 1 开始）。
 包名：`com.example.filemanager`　应用名：**文件管理器**　零广告、无任何广告 SDK、不申请多余权限。
 
+## v2.3（versionCode 11）— 2026-12-22
+
+### 调整
+- **取消保险库“连续 5 次密码错误锁定 30 秒”**：密码输错只提示“密码错误，请重试”，不再累计错误次数、不再倒计时锁定。
+- **移除“忘记密码 → 清空保险库并重置密码”功能**：解锁页的“忘记密码？”按钮与确认弹窗已删除，代码中不再存在清空保险库 / 重置密码的入口（`FileViewModel.resetVault`、`FileRepository.resetVault` 一并移除）。
+- 保险库设置密码页提示改为中性文案：“请牢记密码：系统只保存加密后的校验值，不保存明文。”
+
+### 工程
+- `app/build.gradle.kts`：`versionCode 11` / `versionName "2.3"`。
+- 抽屉头部与设置页版本号更新为 v2.3。
+- 其余功能与 v2.2 一致。
+
 ## v2.2（versionCode 10）— 2026-12-20
 
 按《文件管理器软件开发需求规格说明书 V1.0》（FR-001 ~ FR-009）补全功能，并上线 GitHub。
@@ -79,7 +91,7 @@
 
 | 字段 | 位置 | 规则 |
 | --- | --- | --- |
-| `versionName` | `app/build.gradle.kts` | 展示给用户，格式 `2.2` |
+| `versionName` | `app/build.gradle.kts` | 展示给用户，格式 `2.3` |
 | `versionCode` | `app/build.gradle.kts` | 整数，每次发版 +1，绝不复用 |
 
 发版检查清单见 `docs/DEVELOPMENT.md` 第 6 节。
